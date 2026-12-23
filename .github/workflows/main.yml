@@ -1,0 +1,20 @@
+name: Compiler
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  compiler:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26'
+          cache: false
+      - run: unzip -q "$(ls -S *.zip | head -1)" -d code
+      - run: bash code/outils/tout.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Akatsudo-Music
+          path: code/sortie/*
